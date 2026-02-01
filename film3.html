@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Completo - Filmes, Séries, Doramas e Animes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #1a1a2e;
+            --secondary-color: #16213e;
+            --accent-color: #0f3460;
+            --highlight-color: #e94560;
+            --text-color: #f1f1f1;
+            --text-secondary: #b0b0b0;
+            --card-bg: #222831;
+        }
+        
+        body {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--secondary-color);
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: var(--highlight-color);
+            font-size: 2rem;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(to right, #e94560, #4cc9f0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .search-container {
+            flex-grow: 1;
+            max-width: 500px;
+            margin: 0 30px;
+        }
+        
+        .search-box {
+            position: relative;
+            width: 100%;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px;
+            padding-right: 50px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--accent-color);
+            border-radius: 30px;
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+        
+        .search-box button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background-color: var(--highlight-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .search-box button:hover {
+            background-color: #ff2e4f;
+        }
+        
+        /* Filtros */
+        .filters {
+            padding: 25px 0 10px;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .filter-btn {
+            background-color: var(--accent-color);
+            color: var(--text-color);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .filter-btn.active {
+            background-color: var(--highlight-color);
+        }
+        
+        .filter-btn:hover {
+            background-color: var(--highlight-color);
+            transform: translateY(-2px);
+        }
+        
+        .year-filter {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        
+        .year-filter label {
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        
+        .year-filter select {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--accent-color);
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+        
+        /* Conteúdo principal */
+        main {
+            padding: 20px 0 40px;
+        }
+        
+        .section-title {
+            margin: 25px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--highlight-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .section-title h2 {
+            font-size: 1.6rem;
+        }
+        
+        .view-toggle {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .view-toggle button {
+            background-color: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--accent-color);
+            width: 36px;
+            height: 36px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .view-toggle button.active {
+            color: var(--highlight-color);
+            border-color: var(--highlight-color);
+        }
+        
+        .view-toggle button:hover {
+            color: var(--highlight-color);
+            border-color: var(--highlight-color);
+        }
+        
+        /* Grid de conteúdos */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+        }
+        
+        .content-grid.list-view {
+            grid-template-columns: 1fr;
+        }
+        
+        .content-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .content-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .content-card.list-view {
+            display: flex;
+        }
+        
+        .card-image {
+            height: 300px;
+            overflow: hidden;
+        }
+        
+        .content-card.list-view .card-image {
+            height: auto;
+            width: 180px;
+            flex-shrink: 0;
+        }
+        
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .content-card:hover .card-image img {
+            transform: scale(1.05);
+        }
+        
+        .card-content {
+            padding: 15px;
+        }
+        
+        .content-card.list-view .card-content {
+            flex-grow: 1;
+        }
+        
+        .card-category {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--text-color);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+        
+        .card-category.filme {
+            background-color: #4cc9f0;
+        }
+        
+        .card-category.serie {
+            background-color: #4361ee;
+        }
+        
+        .card-category.dorama {
+            background-color: #7209b7;
+        }
+        
+        .card-category.anime {
+            background-color: #f72585;
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+        
+        .card-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        
+        .card-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .card-rating {
+            color: #ffd700;
+        }
+        
+        .card-button {
+            background-color: var(--highlight-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .card-button:hover {
+            background-color: #ff2e4f;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            padding: 40px 0 20px;
+            margin-top: 40px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section ul li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: var(--highlight-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--accent-color);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .search-container {
+                max-width: 100%;
+                margin: 0;
+            }
+            
+            .content-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            }
+            
+            .content-card.list-view {
+                flex-direction: column;
+            }
+            
+            .content-card.list-view .card-image {
+                width: 100%;
+                height: 250px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+            
+            .card-image {
+                height: 220px;
+            }
+            
+            .card-content {
+                padding: 12px;
+            }
+            
+            .card-title {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .filter-buttons {
+                justify-content: center;
+            }
+            
+            .year-filter {
+                justify-content: center;
+            }
+            
+            .content-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        
+        <div class="logo">
+            <small><i class="fas fa-film"></i><small>
+            <h6>Cine<span>deise</span></h6>
+        </div>
+        
+        <div class="container header-content">
+            <div class="logo">
+                
+                <h1>Multi-Verse</h1>
+            </div>
+            
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Pesquisar filmes, séries, doramas ou animes...">
+                    <button id="searchButton"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filtros -->
+    <section class="filters">
+        <div class="container">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="filme">Filmes</button>
+                <button class="filter-btn" data-filter="serie">Séries</button>
+                <button class="filter-btn" data-filter="dorama">Doramas</button>
+                <button class="filter-btn" data-filter="anime">Animes</button>
+                <button class="filter-btn" data-filter="new">Novos</button>
+                <button class="filter-btn" data-filter="old">Antigos</button>
+            </div>
+            
+            <div class="year-filter">
+                <label for="yearSelect">Filtrar por ano:</label>
+                <select id="yearSelect">
+                    <option value="all">Todos os anos</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">2022</option>
+                    <option value="2021">2021</option>
+                    <option value="2020">2020</option>
+                    <option value="2019">2019</option>
+                    <option value="2018">2018</option>
+                    <option value="2017">2017</option>
+                    <option value="2016">2016</option>
+                    <option value="2015">2015</option>
+                    <option value="old">Antes de 2015</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conteúdo principal -->
+    <main class="container">
+        <div class="section-title">
+            <h2 id="sectionTitle">Todos os Conteúdos</h2>
+            <div class="view-toggle">
+                <button id="gridView" class="active"><i class="fas fa-th"></i></button>
+                <button id="listView"><i class="fas fa-list"></i></button>
+            </div>
+        </div>
+        
+        <div class="content-grid" id="contentGrid">
+            <!-- Os conteúdos serão gerados dinamicamente via JavaScript -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Categorias</h3>
+                    <ul>
+                        <li><a href="#">Filmes</a></li>
+                        <li><a href="#">Séries</a></li>
+                        <li><a href="#">Doramas</a></li>
+                        <li><a href="#">Animes</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Gêneros</h3>
+                    <ul>
+                        <li><a href="#">Ação</a></li>
+                        <li><a href="#">Comédia</a></li>
+                        <li><a href="#">Drama</a></li>
+                        <li><a href="#">Ficção Científica</a></li>
+                        <li><a href="#">Terror</a></li>
+                        <li><a href="#">Romance</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Suporte</h3>
+                    <ul>
+                        <li><a href="#">Central de Ajuda</a></li>
+                        <li><a href="#">Contato</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Plataformas</h3>
+                    <ul>
+                        <li><a href="#">Netflix</a></li>
+                        <li><a href="#">Amazon Prime</a></li>
+                        <li><a href="#">Disney+</a></li>
+                        <li><a href="#">HBO Max</a></li>
+                        <li><a href="#">Crunchyroll</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026. Todos os direitos reservados. Este é um site demonstrativo para fins educacionais.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dados de exemplo para os conteúdos
+        const contentData = [
+            {
+                id: 1,
+                title: "Duna: Parte Dois",
+                category: "filme",
+                year: 2024,
+                description: "Paul Atreides se une a Chani e aos Fremen enquanto busca vingança contra os conspiradores que destruíram sua família.",
+                rating: 4.8,
+                isNew: true,
+                image: "https://images.unsplash.com/photo-1534447677768-be436bb09401?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 2,
+                title: "Stranger Things",
+                category: "serie",
+                year: 2016,
+                description: "Um grupo de crianças se envolve em uma série de eventos sobrenaturais na pacata cidade de Hawkins.",
+                rating: 4.7,
+                isNew: false,
+                image: "https://images.unsplash.com/photo-1489599809516-9827b6d1cf13?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 3,
+                title: "Attack on Titan",
+                category: "anime",
+                year: 2013,
+                description: "Em um mundo onde a humanidade vive dentro de cidades cercadas por enormes muralhas para se proteger de titãs.",
+                rating: 4.9,
+                isNew: false,
+                image: "https://images.unsplash.com/photo-1639322537228-f710d846310a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 4,
+                title: "Goblin",
+                category: "dorama",
+                year: 2016,
+                description: "Um goblin imortal procura por sua noiva humana para terminar com sua vida eterna e encontrar paz.",
+                rating: 4.6,
+                isNew: false,
+                image: "https://images.unsplash.com/photo-1543536448-d209d2d13a1c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 5,
+                title: "Oppenheimer",
+                category: "filme",
+                year: 2023,
+                description: "A história do físico J. Robert Oppenheimer e seu papel no desenvolvimento da bomba atômica.",
+                rating: 4.5,
+                isNew: true,
+                image: "https://images.unsplash.com/photo-1534447677768-be436bb09401?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 6,
+                title: "Breaking Bad",
+                category: "serie",
+                year: 2008,
+                description: "Um professor de química do ensino médio com câncer terminal se torna um fabricante de metanfetamina.",
+                rating: 4.9,
+                isNew: false,
+                image: "https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 7,
+                title: "Demon Slayer",
+                category: "anime",
+                year: 2019,
+                description: "Tanjiro Kamado luta para se tornar um caçador de demônios após sua família ser massacrada.",
+                rating: 4.8,
+                isNew: true,
+                image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 8,
+                title: "Itaewon Class",
+                category: "dorama",
+                year: 2020,
+                description: "Um ex-presidiário abre um restaurante em Itaewon enquanto busca vingança contra um conglomerado.",
+                rating: 4.4,
+                isNew: true,
+                image: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 9,
+                title: "Pulp Fiction",
+                category: "filme",
+                year: 1994,
+                description: "As vidas de dois assassinos da máfia, um boxeador e um casal de bandidos se entrelaçam.",
+                rating: 4.8,
+                isNew: false,
+                image: "https://images.unsplash.com/photo-1489599809516-9827b6d1cf13?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 10,
+                title: "Friends",
+                category: "serie",
+                year: 1994,
+                description: "Acompanhe as vidas pessoais e profissionais de seis amigos que vivem em Manhattan.",
+                rating: 4.7,
+                isNew: false,
+                image: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 11,
+                title: "Death Note",
+                category: "anime",
+                year: 2006,
+                description: "Um estudante encontra um caderno sobrenatural que permite matar qualquer pessoa cujo nome seja escrito nele.",
+                rating: 4.7,
+                isNew: false,
+                image: "https://images.unsplash.com/photo-1639322537228-f710d846310a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 12,
+                title: "Crash Landing on You",
+                category: "dorama",
+                year: 2019,
+                description: "Uma herdeira coreana faz um pouso forçado na Coreia do Norte após um acidente de parapente.",
+                rating: 4.6,
+                isNew: true,
+                image: "https://images.unsplash.com/photo-1543536448-d209d2d13a1c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+            }
+        ];
+
+        // Elementos DOM
+        const contentGrid = document.getElementById('contentGrid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const yearSelect = document.getElementById('yearSelect');
+        const searchInput = document.getElementById('searchInput');
+        const searchButton = document.getElementById('searchButton');
+        const gridViewButton = document.getElementById('gridView');
+        const listViewButton = document.getElementById('listView');
+        const sectionTitle = document.getElementById('sectionTitle');
+
+        // Estado da aplicação
+        let currentFilter = 'all';
+        let currentYearFilter = 'all';
+        let currentView = 'grid';
+        let currentSearch = '';
+
+        // Inicializar a página
+        function initPage() {
+            renderContent(contentData);
+            setupEventListeners();
+        }
+
+        // Configurar event listeners
+        function setupEventListeners() {
+            // Filtros por categoria
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remover classe active de todos os botões
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Adicionar classe active ao botão clicado
+                    button.classList.add('active');
+                    
+                    // Atualizar filtro atual
+                    currentFilter = button.getAttribute('data-filter');
+                    
+                    // Atualizar título da seção
+                    updateSectionTitle();
+                    
+                    // Filtrar e renderizar conteúdo
+                    filterAndRenderContent();
+                });
+            });
+            
+            // Filtro por ano
+            yearSelect.addEventListener('change', () => {
+                currentYearFilter = yearSelect.value;
+                filterAndRenderContent();
+            });
+            
+            // Busca
+            searchButton.addEventListener('click', performSearch);
+            searchInput.addEventListener('keyup', (event) => {
+                if (event.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            // Alternar visualização
+            gridViewButton.addEventListener('click', () => {
+                switchView('grid');
+            });
+            
+            listViewButton.addEventListener('click', () => {
+                switchView('list');
+            });
+        }
+        
+        // Realizar busca
+        function performSearch() {
+            currentSearch = searchInput.value.toLowerCase();
+            filterAndRenderContent();
+        }
+        
+        // Alternar entre visualização em grade e lista
+        function switchView(view) {
+            currentView = view;
+            
+            if (view === 'grid') {
+                gridViewButton.classList.add('active');
+                listViewButton.classList.remove('active');
+                contentGrid.classList.remove('list-view');
+            } else {
+                listViewButton.classList.add('active');
+                gridViewButton.classList.remove('active');
+                contentGrid.classList.add('list-view');
+            }
+            
+            // Reaplicar filtros para atualizar a visualização
+            filterAndRenderContent();
+        }
+        
+        // Atualizar título da seção
+        function updateSectionTitle() {
+            const titles = {
+                'all': 'Todos os Conteúdos',
+                'filme': 'Filmes',
+                'serie': 'Séries',
+                'dorama': 'Doramas',
+                'anime': 'Animes',
+                'new': 'Conteúdos Novos',
+                'old': 'Conteúdos Antigos'
+            };
+            
+            sectionTitle.textContent = titles[currentFilter] || 'Todos os Conteúdos';
+        }
+        
+        // Filtrar e renderizar conteúdo
+        function filterAndRenderContent() {
+            let filteredContent = contentData;
+            
+            // Aplicar filtro de categoria
+            if (currentFilter !== 'all') {
+                if (currentFilter === 'new') {
+                    filteredContent = filteredContent.filter(item => item.isNew);
+                } else if (currentFilter === 'old') {
+                    filteredContent = filteredContent.filter(item => !item.isNew);
+                } else {
+                    filteredContent = filteredContent.filter(item => item.category === currentFilter);
+                }
+            }
+            
+            // Aplicar filtro de ano
+            if (currentYearFilter !== 'all') {
+                if (currentYearFilter === 'old') {
+                    filteredContent = filteredContent.filter(item => item.year < 2015);
+                } else {
+                    filteredContent = filteredContent.filter(item => item.year == currentYearFilter);
+                }
+            }
+            
+            // Aplicar filtro de busca
+            if (currentSearch) {
+                filteredContent = filteredContent.filter(item => 
+                    item.title.toLowerCase().includes(currentSearch) || 
+                    item.description.toLowerCase().includes(currentSearch)
+                );
+            }
+            
+            // Renderizar conteúdo filtrado
+            renderContent(filteredContent);
+        }
+        
+        // Renderizar conteúdo na página
+        function renderContent(contentArray) {
+            // Limpar grid
+            contentGrid.innerHTML = '';
+            
+            // Se não houver resultados
+            if (contentArray.length === 0) {
+                contentGrid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-secondary);">
+                        <i class="fas fa-search" style="font-size: 3rem; margin-bottom: 20px;"></i>
+                        <h3>Nenhum conteúdo encontrado</h3>
+                        <p>Tente usar outros filtros ou termos de busca.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Adicionar cada item ao grid
+            contentArray.forEach(item => {
+                const card = document.createElement('div');
+                card.className = `content-card ${currentView}-view`;
+                
+                // Determinar o texto da categoria
+                const categoryText = {
+                    'filme': 'Filme',
+                    'serie': 'Série',
+                    'dorama': 'Dorama',
+                    'anime': 'Anime'
+                }[item.category];
+                
+                // Determinar se é novo ou antigo
+                const ageBadge = item.isNew ? '<span class="card-category new" style="background-color: #4CAF50; margin-left: 5px;">Novo</span>' : '<span class="card-category old" style="background-color: #FF9800; margin-left: 5px;">Antigo</span>';
+                
+                card.innerHTML = `
+                    <div class="card-image">
+                        <img src="${item.image}" alt="${item.title}">
+                    </div>
+                    <div class="card-content">
+                        <div>
+                            <span class="card-category ${item.category}">${categoryText}</span>
+                            ${ageBadge}
+                        </div>
+                        <h3 class="card-title">${item.title}</h3>
+                        <div class="card-meta">
+                            <span>${item.year}</span>
+                            <span class="card-rating">
+                                ${generateStarRating(item.rating)}
+                            </span>
+                        </div>
+                        <p class="card-description">${item.description}</p>
+                        <div class="card-actions">
+                            <button class="card-button"><i class="fas fa-play"></i> Assistir</button>
+                            <button class="card-button" style="background-color: var(--accent-color);"><i class="fas fa-info-circle"></i> Detalhes</button>
+                        </div>
+                    </div>
+                `;
+                
+                contentGrid.appendChild(card);
+            });
+        }
+        
+        // Gerar estrelas de classificação
+        function generateStarRating(rating) {
+            const fullStars = Math.floor(rating);
+            const halfStar = rating % 1 >= 0.5;
+            const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
+            
+            let starsHTML = '';
+            
+            // Estrelas cheias
+            for (let i = 0; i < fullStars; i++) {
+                starsHTML += '<i class="fas fa-star"></i>';
+            }
+            
+            // Meia estrela
+            if (halfStar) {
+                starsHTML += '<i class="fas fa-star-half-alt"></i>';
+            }
+            
+            // Estrelas vazias
+            for (let i = 0; i < emptyStars; i++) {
+                starsHTML += '<i class="far fa-star"></i>';
+            }
+            
+            return starsHTML + ` <span style="margin-left: 5px;">${rating}/5</span>`;
+        }
+
+        // Inicializar a página quando o DOM estiver carregado
+        document.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+</html>
